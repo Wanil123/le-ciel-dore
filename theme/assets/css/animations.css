@@ -1,0 +1,491 @@
+/**
+ * Le Ciel Doré — Animations & Micro-interactions
+ *
+ * @package LeCielDore
+ */
+
+/* ===========================
+   1. KEYFRAMES
+   =========================== */
+
+/* Fade In Up */
+@keyframes lcdFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade In Down */
+@keyframes lcdFadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide Left */
+@keyframes lcdSlideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide Right */
+@keyframes lcdSlideRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scale In */
+@keyframes lcdScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Shimmer — Titres dorés */
+@keyframes lcdShimmer {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* Pulse Glow — Boutons et icônes */
+@keyframes lcdPulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 20px 5px rgba(201, 169, 110, 0.2);
+    }
+}
+
+/* Border Draw — Cartes */
+@keyframes lcdBorderDraw {
+    0% {
+        border-color: transparent;
+    }
+    100% {
+        border-color: var(--lcd-or);
+    }
+}
+
+/* Reveal — Lignes décoratives */
+@keyframes lcdReveal {
+    from {
+        width: 0;
+    }
+    to {
+        width: 60px;
+    }
+}
+
+/* Float — Animation légère */
+@keyframes lcdFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Rotate In */
+@keyframes lcdRotateIn {
+    from {
+        opacity: 0;
+        transform: rotate(-10deg) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+
+/* Page Loader Fade */
+@keyframes lcdLoaderFade {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Page Loader Text Pulse */
+@keyframes lcdLoaderPulse {
+    0%, 100% {
+        opacity: 0.4;
+        letter-spacing: 6px;
+    }
+    50% {
+        opacity: 1;
+        letter-spacing: 12px;
+    }
+}
+
+/* Count Up Number */
+@keyframes lcdCountFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+   2. ANIMATION CLASSES (Intersection Observer)
+   =========================== */
+
+/* --- Initial states (invisible) --- */
+.lcd-animate-fadeInUp,
+.lcd-animate-fadeInDown,
+.lcd-animate-slideLeft,
+.lcd-animate-slideRight,
+.lcd-animate-scaleIn,
+.lcd-animate-rotateIn {
+    opacity: 0;
+    will-change: opacity, transform;
+}
+
+/* --- Triggered states (visible) --- */
+.lcd-animate-fadeInUp.lcd-visible {
+    animation: lcdFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lcd-animate-fadeInDown.lcd-visible {
+    animation: lcdFadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lcd-animate-slideLeft.lcd-visible {
+    animation: lcdSlideLeft 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lcd-animate-slideRight.lcd-visible {
+    animation: lcdSlideRight 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lcd-animate-scaleIn.lcd-visible {
+    animation: lcdScaleIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lcd-animate-rotateIn.lcd-visible {
+    animation: lcdRotateIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ===========================
+   3. STAGGER DELAYS
+   =========================== */
+
+.lcd-stagger-1.lcd-visible { animation-delay: 0.1s; }
+.lcd-stagger-2.lcd-visible { animation-delay: 0.25s; }
+.lcd-stagger-3.lcd-visible { animation-delay: 0.4s; }
+.lcd-stagger-4.lcd-visible { animation-delay: 0.55s; }
+.lcd-stagger-5.lcd-visible { animation-delay: 0.7s; }
+.lcd-stagger-6.lcd-visible { animation-delay: 0.85s; }
+
+/* ===========================
+   4. SHIMMER — Titre Doré
+   =========================== */
+
+.lcd-animate-shimmer {
+    background: linear-gradient(
+        90deg,
+        var(--lcd-or) 0%,
+        #E8D5A3 25%,
+        var(--lcd-or-light) 50%,
+        #E8D5A3 75%,
+        var(--lcd-or) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: lcdShimmer 4s linear infinite;
+}
+
+/* ===========================
+   5. PAGE LOADER
+   =========================== */
+
+.lcd-page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--lcd-noir);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.lcd-page-loader span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--lcd-or);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    animation: lcdLoaderPulse 1.8s ease-in-out infinite;
+}
+
+.lcd-page-loader.lcd-loaded {
+    animation: lcdLoaderFade 0.6s ease forwards;
+    pointer-events: none;
+}
+
+/* ===========================
+   6. MICRO-INTERACTIONS
+   =========================== */
+
+/* Image Zoom on Hover */
+.lcd-img-zoom {
+    overflow: hidden;
+}
+
+.lcd-img-zoom img {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lcd-img-zoom:hover img {
+    transform: scale(1.08);
+}
+
+/* Card Lift */
+.lcd-product-card,
+.lcd-team-card,
+.lcd-testimonial-card,
+.lcd-info-card {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s ease;
+}
+
+.lcd-product-card:hover,
+.lcd-team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.lcd-testimonial-card:hover,
+.lcd-info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Button Pulse */
+.lcd-btn-primary:hover {
+    animation: lcdPulseGlow 2s ease-in-out infinite;
+}
+
+/* Divider Reveal */
+.lcd-divider {
+    overflow: hidden;
+}
+
+.lcd-section-header.lcd-visible .lcd-divider::after {
+    animation: lcdReveal 0.8s ease forwards;
+    animation-delay: 0.3s;
+}
+
+/* Icon Float */
+.lcd-info-icon {
+    transition: transform 0.3s ease;
+}
+
+.lcd-info-card:hover .lcd-info-icon {
+    animation: lcdFloat 2s ease-in-out infinite;
+}
+
+/* Gold Border on Hover */
+.lcd-product-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--lcd-or);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.4s ease;
+}
+
+.lcd-product-card:hover::after {
+    transform: scaleX(1);
+}
+
+/* Link Underline Effect */
+.lcd-footer a,
+.lcd-nav a {
+    position: relative;
+}
+
+.lcd-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--lcd-or);
+    transition: width 0.3s ease;
+}
+
+.lcd-nav a:hover::after {
+    width: 100%;
+}
+
+/* Stars Shimmer */
+.lcd-testimonial-stars {
+    transition: transform 0.3s ease;
+}
+
+.lcd-testimonial-card:hover .lcd-testimonial-stars {
+    transform: scale(1.1);
+}
+
+/* Form Focus Glow */
+.lcd-reservation-form input:focus,
+.lcd-reservation-form select:focus,
+.lcd-reservation-form textarea:focus {
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
+}
+
+/* Gallery Item Overlay */
+.lcd-gallery-item {
+    position: relative;
+}
+
+.lcd-gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11, 15, 26, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.lcd-gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* Badge Shine */
+.lcd-card-badge {
+    position: relative;
+    overflow: hidden;
+}
+
+.lcd-card-badge::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.lcd-product-card:hover .lcd-card-badge::after {
+    left: 100%;
+}
+
+/* Success Check Animation */
+.lcd-form-success .lcd-success-icon svg {
+    stroke: var(--lcd-or);
+    animation: lcdScaleIn 0.5s ease forwards;
+}
+
+/* ===========================
+   7. SCROLL PROGRESS
+   =========================== */
+
+.lcd-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--lcd-or), var(--lcd-or-light));
+    z-index: 10001;
+    transition: width 0.1s linear;
+}
+
+/* ===========================
+   8. COUNTER ANIMATION
+   =========================== */
+
+.lcd-stat-number {
+    display: inline-block;
+}
+
+.lcd-stat-number.lcd-counted {
+    animation: lcdCountFade 0.5s ease forwards;
+}
+
+/* ===========================
+   9. REDUCED MOTION
+   =========================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .lcd-animate-fadeInUp,
+    .lcd-animate-fadeInDown,
+    .lcd-animate-slideLeft,
+    .lcd-animate-slideRight,
+    .lcd-animate-scaleIn,
+    .lcd-animate-rotateIn {
+        opacity: 1;
+        transform: none;
+    }
+
+    .lcd-animate-shimmer {
+        animation: none;
+        -webkit-text-fill-color: var(--lcd-or);
+    }
+
+    .lcd-page-loader {
+        display: none;
+    }
+}

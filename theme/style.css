@@ -1,0 +1,1594 @@
+/*
+Theme Name: Le Ciel Doré
+Theme URI: https://le-ciel-dore.com
+Description: Thème enfant Botiga pour le restaurant gastronomique Le Ciel Doré — Cuisine méditerranéenne de luxe, 5 étoiles.
+Author: Le Ciel Doré Dev Team
+Author URI: https://le-ciel-dore.com
+Template: botiga
+Version: 1.0.0
+License: GPL v2 or later
+Text Domain: le-ciel-dore
+*/
+
+/* ==========================================================================
+   CSS VARIABLES — PALETTE MÉDITERRANÉENNE LUXE
+   ========================================================================== */
+
+:root {
+    /* Couleurs principales */
+    --lcd-noir: #0B0F1A;
+    --lcd-noir-light: #1A1E2E;
+    --lcd-or: #C9A96E;
+    --lcd-or-light: #D4B98A;
+    --lcd-or-dark: #A68B5B;
+    --lcd-blanc: #FBF8F3;
+    --lcd-blanc-pur: #FFFFFF;
+    --lcd-gris: #2A2A2A;
+    --lcd-gris-light: #7A7A7A;
+    --lcd-creme: #F3EDE3;
+    --lcd-vin: #722F37;
+
+    /* Typographies */
+    --lcd-font-heading: 'Playfair Display', 'Georgia', serif;
+    --lcd-font-body: 'Montserrat', 'Helvetica Neue', sans-serif;
+    --lcd-font-accent: 'Cormorant Garamond', 'Georgia', serif;
+
+    /* Transitions & Effets */
+    --lcd-transition: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --lcd-shadow: 0 4px 30px rgba(11, 15, 26, 0.06);
+    --lcd-shadow-hover: 0 12px 50px rgba(11, 15, 26, 0.12);
+    --lcd-radius: 0px;
+}
+
+/* ==========================================================================
+   RESET & FONDATION LUXE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--lcd-font-body);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    color: var(--lcd-gris);
+    background-color: var(--lcd-blanc);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Override Botiga parent — masquer éléments par défaut */
+.botiga-header,
+#masthead,
+.site-header,
+.bhfb-header,
+.botiga-footer,
+#colophon,
+.site-footer,
+.bhfb-footer,
+.botiga-breadcrumbs,
+.site-main > .entry-header,
+.page .entry-header,
+.botiga-page-header {
+    display: none !important;
+}
+
+.site-content,
+.site-main,
+#primary,
+#content,
+.content-area,
+.entry-content,
+#page {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+.site {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--lcd-font-heading);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    color: var(--lcd-noir);
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+
+a {
+    color: var(--lcd-or);
+    text-decoration: none;
+    transition: color 0.3s var(--lcd-transition);
+}
+
+a:hover {
+    color: var(--lcd-or-dark);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   PAGE LOADER
+   ========================================================================== */
+
+.lcd-page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--lcd-noir);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.lcd-page-loader.loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lcd-page-loader span {
+    font-family: var(--lcd-font-heading);
+    font-size: 1.5rem;
+    color: var(--lcd-or);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+
+.lcd-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(11, 15, 26, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    z-index: 9999;
+    transition: all 0.4s var(--lcd-transition);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.08);
+}
+
+.lcd-header.scrolled {
+    background: rgba(11, 15, 26, 0.98);
+    box-shadow: 0 4px 40px rgba(0, 0, 0, 0.3);
+    height: 70px;
+}
+
+.lcd-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.lcd-logo-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--lcd-or);
+    transition: transform 0.5s var(--lcd-transition);
+}
+
+.lcd-logo:hover .lcd-logo-icon svg {
+    transform: rotate(15deg);
+}
+
+.lcd-logo-text {
+    font-family: var(--lcd-font-heading);
+    font-size: 20px;
+    color: var(--lcd-or);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.lcd-nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lcd-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.lcd-nav a {
+    font-family: var(--lcd-font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--lcd-blanc);
+    text-decoration: none;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s var(--lcd-transition);
+}
+
+.lcd-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--lcd-or);
+    transition: width 0.4s var(--lcd-transition);
+}
+
+.lcd-nav a:hover {
+    color: var(--lcd-or);
+}
+
+.lcd-nav a:hover::after {
+    width: 100%;
+}
+
+/* Language Switcher */
+.lcd-lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 30px;
+}
+
+.lcd-lang-option {
+    font-family: var(--lcd-font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lcd-gris-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.lcd-lang-option.active,
+.lcd-lang-option:hover {
+    color: var(--lcd-or);
+}
+
+.lcd-lang-sep {
+    color: rgba(201, 169, 110, 0.3);
+    font-size: 10px;
+}
+
+/* Mobile Toggle */
+.lcd-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.lcd-menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--lcd-or);
+    transition: all 0.3s ease;
+}
+
+.lcd-menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(4px);
+}
+
+.lcd-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.lcd-menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-4px);
+}
+
+/* ==========================================================================
+   LUXURY BANNER
+   ========================================================================== */
+
+.lcd-luxury-banner {
+    background: linear-gradient(90deg, var(--lcd-noir) 0%, var(--lcd-noir-light) 50%, var(--lcd-noir) 100%);
+    padding: 10px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    margin-top: 80px;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+}
+
+.lcd-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lcd-banner-icon {
+    color: var(--lcd-or);
+    font-size: 14px;
+}
+
+.lcd-banner-text {
+    font-family: var(--lcd-font-body);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lcd-blanc);
+}
+
+.lcd-banner-sep {
+    color: rgba(201, 169, 110, 0.3);
+    font-size: 11px;
+}
+
+.lcd-banner-count {
+    font-family: var(--lcd-font-accent);
+    font-size: 12px;
+    font-style: italic;
+    color: var(--lcd-or-light);
+}
+
+.lcd-banner-close {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--lcd-gris-light);
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    line-height: 1;
+}
+
+.lcd-banner-close:hover {
+    color: var(--lcd-or);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.lcd-hero {
+    position: relative;
+    min-height: 85vh;
+    background: var(--lcd-noir);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.lcd-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.4;
+    transition: transform 12s linear;
+}
+
+.lcd-hero:hover .lcd-hero-bg {
+    transform: scale(1.03);
+}
+
+.lcd-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(11, 15, 26, 0.2) 0%,
+        rgba(11, 15, 26, 0.5) 50%,
+        rgba(11, 15, 26, 0.85) 100%
+    );
+}
+
+.lcd-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding: 0 30px;
+}
+
+.lcd-hero-subtitle {
+    font-family: var(--lcd-font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--lcd-or);
+    margin-bottom: 20px;
+}
+
+.lcd-hero h1 {
+    color: var(--lcd-blanc);
+    margin: 0 0 20px;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+}
+
+.lcd-hero-description {
+    font-family: var(--lcd-font-accent);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    font-style: italic;
+    color: rgba(251, 248, 243, 0.8);
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.lcd-hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.lcd-btn {
+    display: inline-block;
+    padding: 14px 35px;
+    font-family: var(--lcd-font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.5s var(--lcd-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.lcd-btn-primary {
+    background: var(--lcd-or);
+    color: var(--lcd-noir);
+}
+
+.lcd-btn-primary:hover {
+    background: var(--lcd-or-dark);
+    color: var(--lcd-noir);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201, 169, 110, 0.3);
+}
+
+.lcd-btn-outline {
+    background: transparent;
+    color: var(--lcd-blanc);
+    border: 1px solid rgba(201, 169, 110, 0.4);
+}
+
+.lcd-btn-outline:hover {
+    background: rgba(201, 169, 110, 0.1);
+    border-color: var(--lcd-or);
+    color: var(--lcd-or);
+}
+
+.lcd-btn-dark {
+    background: var(--lcd-noir);
+    color: var(--lcd-or);
+    border: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+.lcd-btn-dark:hover {
+    background: var(--lcd-noir-light);
+    border-color: var(--lcd-or);
+    transform: translateY(-2px);
+}
+
+.lcd-btn-wine {
+    background: var(--lcd-vin);
+    color: var(--lcd-blanc);
+}
+
+.lcd-btn-wine:hover {
+    background: #5a2329;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(114, 47, 55, 0.3);
+}
+
+/* ==========================================================================
+   SECTIONS & CONTAINERS
+   ========================================================================== */
+
+.lcd-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.lcd-section {
+    padding: 90px 0;
+}
+
+.lcd-section-dark {
+    background: var(--lcd-noir);
+    color: var(--lcd-blanc);
+}
+
+.lcd-section-dark h2,
+.lcd-section-dark h3 {
+    color: var(--lcd-blanc);
+}
+
+.lcd-section-cream {
+    background: var(--lcd-creme);
+}
+
+.lcd-section-wine {
+    background: var(--lcd-vin);
+    color: var(--lcd-blanc);
+}
+
+.lcd-section-wine h2 {
+    color: var(--lcd-blanc);
+}
+
+.lcd-section-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 50px;
+}
+
+.lcd-section-header p {
+    font-family: var(--lcd-font-accent);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--lcd-gris-light);
+    line-height: 1.7;
+}
+
+.lcd-overline {
+    display: block;
+    font-family: var(--lcd-font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--lcd-or);
+    margin-bottom: 15px;
+}
+
+.lcd-divider {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lcd-or), transparent);
+    margin: 20px auto;
+    opacity: 0;
+    transition: opacity 0.6s ease, width 0.8s var(--lcd-transition);
+}
+
+.lcd-divider.lcd-visible {
+    opacity: 1;
+    width: 50px;
+}
+
+/* ==========================================================================
+   PRODUCT/DISH CARDS
+   ========================================================================== */
+
+.lcd-products-grid {
+    display: grid;
+    gap: 30px;
+}
+
+.lcd-products-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.lcd-products-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.lcd-product-card {
+    background: var(--lcd-blanc-pur);
+    border: 1px solid rgba(11, 15, 26, 0.06);
+    overflow: hidden;
+    transition: all 0.5s var(--lcd-transition);
+}
+
+.lcd-product-card:hover {
+    box-shadow: var(--lcd-shadow-hover);
+    transform: translateY(-4px);
+}
+
+.lcd-card-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+}
+
+.lcd-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lcd-card-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--lcd-vin);
+    color: var(--lcd-blanc);
+    font-family: var(--lcd-font-body);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+}
+
+.lcd-card-body {
+    padding: 25px;
+}
+
+.lcd-card-title {
+    font-family: var(--lcd-font-heading);
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+    color: var(--lcd-noir);
+}
+
+.lcd-card-excerpt {
+    font-size: 13px;
+    color: var(--lcd-gris-light);
+    margin: 0 0 12px;
+    line-height: 1.6;
+}
+
+.lcd-card-ingredients {
+    font-family: var(--lcd-font-accent);
+    font-size: 12px;
+    font-style: italic;
+    color: var(--lcd-gris-light);
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.lcd-card-price {
+    font-family: var(--lcd-font-accent);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--lcd-or-dark);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.lcd-card-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.lcd-card-tag {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    color: var(--lcd-or-dark);
+}
+
+.lcd-card-allergenes {
+    font-size: 10px;
+    color: var(--lcd-vin);
+    font-style: italic;
+    margin-top: 6px;
+}
+
+/* ==========================================================================
+   FEATURED / CHEF SECTION
+   ========================================================================== */
+
+.lcd-featured-product {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 0;
+    border: 1px solid rgba(11, 15, 26, 0.06);
+    overflow: hidden;
+    background: var(--lcd-blanc-pur);
+}
+
+.lcd-featured-image {
+    position: relative;
+    overflow: hidden;
+    min-height: 380px;
+}
+
+.lcd-featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lcd-featured-body {
+    padding: 45px 45px 45px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lcd-featured-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.lcd-featured-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    margin: 0 0 15px;
+}
+
+.lcd-featured-excerpt {
+    font-family: var(--lcd-font-accent);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--lcd-gris-light);
+    line-height: 1.7;
+    margin: 0 0 15px;
+}
+
+.lcd-featured-material {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lcd-gris-light);
+    margin: 0 0 15px;
+}
+
+.lcd-featured-price {
+    font-family: var(--lcd-font-accent);
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--lcd-or-dark);
+}
+
+/* Chef section */
+.lcd-chef-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.lcd-chef-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    max-height: 500px;
+}
+
+.lcd-chef-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: filter 0.6s ease, transform 0.8s var(--lcd-transition);
+}
+
+.lcd-chef-image:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+.lcd-chef-body .lcd-chef-name {
+    font-family: var(--lcd-font-heading);
+    font-size: 1.8rem;
+    margin: 0 0 5px;
+}
+
+.lcd-chef-body .lcd-chef-role {
+    font-family: var(--lcd-font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lcd-or);
+    margin-bottom: 20px;
+    display: block;
+}
+
+.lcd-chef-body p {
+    font-size: 14px;
+    color: var(--lcd-gris);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.lcd-chef-quote {
+    font-family: var(--lcd-font-accent);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--lcd-or-dark);
+    border-left: 2px solid var(--lcd-or);
+    padding-left: 20px;
+    margin-top: 20px;
+}
+
+/* ==========================================================================
+   TESTIMONIALS
+   ========================================================================== */
+
+.lcd-testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.lcd-testimonial-card {
+    background: var(--lcd-blanc-pur);
+    border: 1px solid rgba(11, 15, 26, 0.06);
+    padding: 35px 30px;
+    text-align: center;
+    transition: all 0.4s var(--lcd-transition);
+}
+
+.lcd-testimonial-card:hover {
+    box-shadow: var(--lcd-shadow);
+    transform: translateY(-3px);
+}
+
+.lcd-testimonial-stars {
+    color: var(--lcd-or);
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.lcd-testimonial-text {
+    font-family: var(--lcd-font-accent);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--lcd-gris);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.lcd-testimonial-author {
+    font-family: var(--lcd-font-heading);
+    font-size: 1rem;
+    color: var(--lcd-noir);
+    margin-bottom: 3px;
+}
+
+.lcd-testimonial-role {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lcd-gris-light);
+}
+
+/* ==========================================================================
+   TEAM GRID
+   ========================================================================== */
+
+.lcd-team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.lcd-team-card {
+    text-align: center;
+    transition: all 0.4s var(--lcd-transition);
+}
+
+.lcd-team-card:hover {
+    transform: translateY(-5px);
+}
+
+.lcd-team-photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    max-height: 280px;
+    margin-bottom: 20px;
+}
+
+.lcd-team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(30%);
+    transition: filter 0.6s ease, transform 0.8s var(--lcd-transition);
+}
+
+.lcd-team-card:hover .lcd-team-photo img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+.lcd-team-card h3 {
+    font-size: 1.1rem;
+    margin: 0 0 5px;
+}
+
+.lcd-team-card .lcd-team-role {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lcd-or);
+}
+
+/* ==========================================================================
+   RESERVATION FORM
+   ========================================================================== */
+
+.lcd-reservation-form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.lcd-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.lcd-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.lcd-form-group.lcd-form-full {
+    grid-column: 1 / -1;
+}
+
+.lcd-form-group label {
+    font-family: var(--lcd-font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lcd-noir);
+    margin-bottom: 8px;
+}
+
+.lcd-form-group input,
+.lcd-form-group select,
+.lcd-form-group textarea {
+    padding: 14px 18px;
+    font-family: var(--lcd-font-body);
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--lcd-gris);
+    background: var(--lcd-blanc-pur);
+    border: 1px solid rgba(11, 15, 26, 0.12);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline: none;
+}
+
+.lcd-form-group input:focus,
+.lcd-form-group select:focus,
+.lcd-form-group textarea:focus {
+    border-color: var(--lcd-or);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+}
+
+.lcd-form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.lcd-form-submit {
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   INFO CARDS (Hours, Address, Phone)
+   ========================================================================== */
+
+.lcd-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.lcd-info-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: var(--lcd-blanc-pur);
+    border: 1px solid rgba(11, 15, 26, 0.06);
+    transition: all 0.4s var(--lcd-transition);
+}
+
+.lcd-info-card:hover {
+    box-shadow: var(--lcd-shadow);
+    transform: translateY(-3px);
+}
+
+.lcd-info-icon {
+    font-size: 28px;
+    color: var(--lcd-or);
+    margin-bottom: 20px;
+    display: block;
+}
+
+.lcd-info-card h3 {
+    font-size: 1.1rem;
+    margin: 0 0 15px;
+}
+
+.lcd-info-card p {
+    font-size: 13px;
+    color: var(--lcd-gris-light);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.lcd-info-card a {
+    color: var(--lcd-or);
+}
+
+/* ==========================================================================
+   NEWSLETTER
+   ========================================================================== */
+
+.lcd-newsletter {
+    background: var(--lcd-noir);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.lcd-newsletter h2 {
+    color: var(--lcd-blanc);
+}
+
+.lcd-newsletter p {
+    color: rgba(251, 248, 243, 0.7);
+}
+
+.lcd-newsletter .lcd-overline {
+    color: var(--lcd-or);
+}
+
+.lcd-newsletter-form {
+    display: flex;
+    gap: 0;
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.lcd-newsletter-form input[type="email"] {
+    flex: 1;
+    padding: 14px 20px;
+    font-family: var(--lcd-font-body);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--lcd-blanc);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    border-right: none;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.lcd-newsletter-form input[type="email"]::placeholder {
+    color: var(--lcd-gris-light);
+}
+
+.lcd-newsletter-form input[type="email"]:focus {
+    border-color: var(--lcd-or);
+}
+
+.lcd-newsletter-form button {
+    padding: 14px 30px;
+    font-family: var(--lcd-font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--lcd-or);
+    color: var(--lcd-noir);
+    border: 1px solid var(--lcd-or);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    white-space: nowrap;
+}
+
+.lcd-newsletter-form button:hover {
+    background: var(--lcd-or-dark);
+    border-color: var(--lcd-or-dark);
+}
+
+/* ==========================================================================
+   STATS SECTION
+   ========================================================================== */
+
+.lcd-product-stats {
+    background: var(--lcd-noir);
+    padding: 60px 0;
+    border-top: 1px solid rgba(201, 169, 110, 0.1);
+}
+
+.lcd-stats-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.lcd-stat-item {
+    text-align: center;
+}
+
+.lcd-stat-number {
+    display: block;
+    font-family: var(--lcd-font-heading);
+    font-size: 2.5rem;
+    color: var(--lcd-or);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.lcd-stat-label {
+    font-family: var(--lcd-font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lcd-gris-light);
+}
+
+.lcd-stat-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(201, 169, 110, 0.15);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.lcd-footer {
+    background: var(--lcd-noir);
+    padding: 70px 0 30px;
+    color: var(--lcd-blanc);
+    border-top: 1px solid rgba(201, 169, 110, 0.08);
+}
+
+.lcd-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.lcd-footer-brand .lcd-logo {
+    margin-bottom: 15px;
+}
+
+.lcd-footer-brand p {
+    font-size: 13px;
+    color: var(--lcd-gris-light);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.lcd-footer-social {
+    display: flex;
+    gap: 12px;
+}
+
+.lcd-footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    color: var(--lcd-gris-light);
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.lcd-footer-social a:hover {
+    color: var(--lcd-or);
+    border-color: var(--lcd-or);
+}
+
+.lcd-footer-col h4 {
+    font-family: var(--lcd-font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lcd-or);
+    margin: 0 0 20px;
+}
+
+.lcd-footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lcd-footer-col li {
+    margin-bottom: 10px;
+}
+
+.lcd-footer-col a {
+    font-size: 13px;
+    color: var(--lcd-gris-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.lcd-footer-col a:hover {
+    color: var(--lcd-or);
+}
+
+.lcd-footer-col p {
+    font-size: 13px;
+    color: var(--lcd-gris-light);
+    line-height: 1.7;
+    margin: 0 0 8px;
+}
+
+.lcd-footer-bottom {
+    border-top: 1px solid rgba(201, 169, 110, 0.08);
+    padding-top: 25px;
+    text-align: center;
+}
+
+.lcd-footer-bottom p {
+    font-size: 12px;
+    color: var(--lcd-gris-light);
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+
+/* ==========================================================================
+   SECTION DIVIDER
+   ========================================================================== */
+
+.lcd-section-divider {
+    padding: 30px 0;
+}
+
+/* ==========================================================================
+   SCROLLBAR & SELECTION
+   ========================================================================== */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--lcd-noir);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--lcd-or);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--lcd-or-dark);
+}
+
+::selection {
+    background: var(--lcd-or);
+    color: var(--lcd-noir);
+}
+
+::-moz-selection {
+    background: var(--lcd-or);
+    color: var(--lcd-noir);
+}
+
+/* ==========================================================================
+   ABOUT PAGE — MISSION
+   ========================================================================== */
+
+.lcd-mission {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.lcd-mission-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    max-height: 500px;
+}
+
+.lcd-mission-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lcd-mission-body h2 {
+    margin-top: 0;
+}
+
+.lcd-mission-body p {
+    font-size: 14px;
+    color: var(--lcd-gris);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.lcd-mission-quote {
+    font-family: var(--lcd-font-accent);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--lcd-or-dark);
+    border-left: 2px solid var(--lcd-or);
+    padding-left: 20px;
+    margin-top: 25px;
+}
+
+/* ==========================================================================
+   RESPONSIVE — TABLETTE (1024px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .lcd-products-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lcd-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .lcd-team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lcd-testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lcd-testimonials-grid .lcd-testimonial-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .lcd-featured-product {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lcd-chef-section {
+        gap: 40px;
+    }
+
+    .lcd-mission {
+        gap: 40px;
+    }
+
+    .lcd-header {
+        padding: 0 30px;
+    }
+
+    .lcd-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lcd-info-grid .lcd-info-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVE — MOBILE (768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .lcd-header {
+        height: 65px;
+        padding: 0 20px;
+    }
+
+    .lcd-header.scrolled {
+        height: 60px;
+    }
+
+    .lcd-luxury-banner {
+        margin-top: 65px;
+        padding: 8px 20px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .lcd-banner-content {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .lcd-menu-toggle {
+        display: flex;
+    }
+
+    .lcd-nav {
+        position: fixed;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 65px);
+        background: rgba(11, 15, 26, 0.98);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transform: translateX(100%);
+        transition: transform 0.4s var(--lcd-transition);
+    }
+
+    .lcd-nav.active {
+        transform: translateX(0);
+    }
+
+    .lcd-nav ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .lcd-nav a {
+        font-size: 13px;
+    }
+
+    .lcd-lang-switcher {
+        margin-left: 0;
+    }
+
+    .lcd-hero {
+        min-height: 70vh;
+    }
+
+    .lcd-hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .lcd-section {
+        padding: 60px 0;
+    }
+
+    .lcd-products-grid-3,
+    .lcd-products-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .lcd-featured-product {
+        grid-template-columns: 1fr;
+    }
+
+    .lcd-featured-body {
+        padding: 30px;
+    }
+
+    .lcd-chef-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .lcd-mission {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .lcd-team-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .lcd-testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lcd-testimonials-grid .lcd-testimonial-card:last-child {
+        max-width: none;
+    }
+
+    .lcd-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .lcd-newsletter-form {
+        flex-direction: column;
+    }
+
+    .lcd-newsletter-form input[type="email"] {
+        border-right: 1px solid rgba(201, 169, 110, 0.25);
+    }
+
+    .lcd-stats-grid {
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .lcd-stat-divider {
+        display: none;
+    }
+
+    .lcd-stat-item {
+        flex: 1 1 40%;
+    }
+
+    .lcd-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lcd-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lcd-info-grid .lcd-info-card:last-child {
+        max-width: none;
+    }
+
+    .lcd-logo-text {
+        font-size: 16px;
+    }
+
+    .lcd-hero-subtitle {
+        font-size: 10px;
+    }
+}
